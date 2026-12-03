@@ -4,6 +4,8 @@ Experimental RAM patches and reverse-engineering tools for the Sony A7 III (`ILC
 
 This project makes the camera record an internal H.264/AVC stream that is decoded as **10-bit 4:2:2 (`yuv422p10le`)**, instead of the stock internal 8-bit 4:2:0 stream.
 
+Parts of this project are based on code from [ArcaneLantern/a7iii-open-gate-test](https://github.com/ArcaneLantern/a7iii-open-gate-test?utm_source=chatgpt.com). Many thanks to the original project and its contributors for providing the foundation for this research.
+
 > [!WARNING]
 > This is experimental software that modifies camera RAM.
 >
