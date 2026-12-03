@@ -1,0 +1,26 @@
+Offline evidence (Sony ILCE-7M3 4.04)
+Source: 10bit_research.zip and camera_private(3).zip, VBB Probe v1 live trace.
+All 64 valid samples: ctx+0x770=0x71780f88; ctx+0x778=0x71772ed8; ctx+0x77c=0x14.
+End minus start = 0xe0b0 = 20 * 0xb3c (57520 bytes).
+Thumb instructions, av-cam.bin, offsets:
+0x796100 ldr.w r3,[r0,#0x778]
+0x796106 movw r8,#0xb3c
+0x79610c mla r8,r8,r1,r3
+0x7964ec ldr.w r2,[r0,#0x778]
+0x7964f0 movw r5,#0xb3c
+0x7964fc mla r5,r5,r3,r2
+Kernel ARM instructions, vmlinux.bin base 0x60108000:
+0x6011f5d8 cmn r2,#-1610612735
+0x6011f5dc addhi r2,r2,#-1610612736 (subtract 0x60000000)
+0x6011f5e0 bhi 0x6011f644
+0x6011f644 mov r0,r2
+0x6011f64c cmn r2,#1610612737
+0x6011f650 bls 0x6011f5d8
+Literal pointer at 0x6011f660 points to arch_va_to_phys string at 0x603d1c36.
+For VA 0x71772ed8 the branch yields PA 0x11772ed8; PA end 0x11780f88 exclusive.
+Camera cmdline: memrsv=0xA6EB000@0x09915000, range [0x09915000,0x14000000).
+This is a static kernel mapping and a consistent live context. Actual array contents and its use as a video input buffer are NOT established.
+
+SHA-256:
+av-cam.bin: e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7
+vmlinux.bin: 175df4fc47ddf51c1677cb71066e76552c62cfbe0df1ea5fe752589098a06f4d

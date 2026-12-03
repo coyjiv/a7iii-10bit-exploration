@@ -1,0 +1,22 @@
+{
+  "mem_avc_table_0x63e34054.bin": {
+    "offset": "0x86e054",
+    "length": 14900,
+    "sha256": "ebb2ff144e68a1eeca4637536a6695cb5cf520a5aab12311c4d2569bd491ac25"
+  },
+  "mem_avc_select_0x639f1e78.bin": {
+    "offset": "0x42be78",
+    "length": 256,
+    "sha256": "b5d25a7e19d0d68d3ddd7bd0ccb47b2542f33e4518fa9eb13043db7178b0e5bc"
+  },
+  "mem_avc_output_depth_0x639f1660.bin": {
+    "offset": "0x42b660",
+    "length": 64,
+    "sha256": "b47b61ff80033d953106cb381042607f5af333050082afbccd71b8623c944423"
+  },
+  "mem_input_depth_0x636898d0.bin": {
+    "offset": "0xc38d0",
+    "length": 128,
+    "sha256": "f32fa747a6fff83ebfac1d05d1fcb5479f7900953ebb74f3b29361028d0f836e"
+  }
+}

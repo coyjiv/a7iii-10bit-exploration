@@ -1,0 +1,8 @@
+@echo off
+cd /d "%~dp0.."
+if not exist "10bit_vbb_array_v2\build_ok.txt" exit /b 1
+if not exist "tools\camera_tests\K2_open_gate\m3og_vbb_array_v2_clear.py" exit /b 1
+set /p CONFIRM=Type CLEAR to continue: 
+if not "%CONFIRM%"=="CLEAR" exit /b 1
+.venv\Scripts\python.exe -I -B tools\camera_tests\K2_open_gate\m3og_vbb_array_v2_clear.py dump --go --firmware-shown 4.04
+pause

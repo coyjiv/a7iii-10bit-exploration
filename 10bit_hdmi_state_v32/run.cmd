@@ -1,0 +1,8 @@
+@echo off
+cd /d "%~dp0.."
+if not exist "10bit_hdmi_state_v32\build_ok.txt" exit /b 1
+if not exist "tools\camera_tests\K2_open_gate\m3og_10bit_hdmi_state_v32.py" exit /b 1
+set /p CONFIRM=Type READONLY to continue: 
+if not "%CONFIRM%"=="READONLY" exit /b 1
+.venv\Scripts\python.exe -I -B tools\camera_tests\K2_open_gate\m3og_10bit_hdmi_state_v32.py dump --go --firmware-shown 4.04
+pause

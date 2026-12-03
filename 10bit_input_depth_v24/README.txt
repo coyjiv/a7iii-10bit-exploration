@@ -1,0 +1,1 @@
+Sony ILCE-7M3 4.04 — v24 read-only trace. Restore fmt/flag1; profile13 may remain active. Camera idle. Extract beside tools directory; build.cmd then run.cmd; send dump. Targets: fetch core 0x63d8d204 and paired routine 0x63d8d248. Existing reservation and code-anchor guards retained. No experimental camera-memory writes.

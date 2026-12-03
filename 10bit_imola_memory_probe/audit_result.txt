@@ -1,0 +1,7 @@
+Firmware SHA-256: verified (3 files); RAM table: 6720/6720 identical; capture: 64/64
+10-bit EBC pairs: {(4, 4): 18, (4, 6): 5}
+DMM inferred capacity: main 100 MiB; auxiliary 6 MiB; third 100 MiB
+stock        main  68452352 bytes (65.28125 MiB), aux  5373952 bytes (5.12500 MiB)
+10bit 4/4    main 124420096 bytes (118.65625 MiB), aux  5373952 bytes (5.12500 MiB)
+10bit 4/6    main  91258880 bytes (87.03125 MiB), aux  5373952 bytes (5.12500 MiB)
+MODEL ONLY: actual channel branch, capacities and input pixel format not confirmed. No patch generated.

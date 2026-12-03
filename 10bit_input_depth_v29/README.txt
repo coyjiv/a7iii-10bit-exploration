@@ -1,0 +1,1 @@
+V29 read-only probe: validates ETRY header, checks seven known copies, dumps surrounding structures and scans for direct virtual/physical references. No configuration writes. Run build.cmd then run.cmd.

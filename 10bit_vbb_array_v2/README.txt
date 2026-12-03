@@ -1,0 +1,5 @@
+10bit VBB Array v2 — ILCE-7M3 4.04, read-only av-cam RAM diagnostic.
+Static kernel translation: VA 0x71772ED8 -> PA 0x11772ED8. Actual camera contents still unverified.
+Checks: known firmware identity, both memrsv tokens, current Full HD AVC context and resource copies, array start/end/count before any array read. Fixed range only; no pointer chasing, no MMIO. /dev/mem is O_RDONLY. Each array snapshot is non-atomic. Data stored in a dedicated tmpfs file. Service mechanism still temporarily uploads a library.
+Build with build.cmd (Zig 0.13.0). Stock Full HD 25p 50 Mbps; connect USB, arm.cmd, type ARM; disconnect USB as soon as arm returns, record 20–25s, stop, wait until 50s from arm completion, reconnect, collect.cmd, type COLLECT. Send both session ZIPs. Do not power off before collecting. clear.cmd only removes a completed result; use after saving data. If USB or camera fails, stop the experiment and power cycle. No 10-bit input patch is included.
+Five snapshots, 8 seconds apart, each containing 20 records of 2876 bytes (57520 bytes). Full record 60264 bytes. Decoder: py analyze.py <collect ZIP> --out array_analysis. No automatic upload/run on build.

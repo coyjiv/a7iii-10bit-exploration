@@ -1,0 +1,1 @@
+V27 read-only ETRY record region and absolute pointer scan. Requires matching V26 record header and reservation. Run build.cmd then run.cmd. No configuration writes. Absolute pointers may be absent for relative addressing.

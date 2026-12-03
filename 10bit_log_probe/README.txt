@@ -1,0 +1,1 @@
+Read-only logger gate preflight for ILCE-7M3 4.04. Extract into windows, run build.cmd disconnected, record FHD, run run.cmd. Send dump ZIP. No logger flags are changed. verify.py accepts dump ZIP path. Temporary service library upload remains.

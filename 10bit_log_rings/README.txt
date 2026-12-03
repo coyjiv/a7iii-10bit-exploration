@@ -1,0 +1,1 @@
+Read-only ring discovery within verified subsystem 3. Build with build.cmd, run after FHD recording. No firmware/RAM writes, temporary helper upload as before. Output may be truncated; no proof of live capture.

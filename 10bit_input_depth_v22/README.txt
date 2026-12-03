@@ -1,0 +1,2 @@
+Sony ILCE-7M3 4.04 - v22 read-only source trace. Extract beside tools directory. Restore fmt/flag1; profile13 may remain active. Camera idle. build.cmd then run.cmd. Send dump.
+V21 getter copies 0xd0 bytes from inner object +0x70. Candidate source byte inner +0xaa, outer +0xb2. Setter at 0x63c491c8 calls 0x63c22f82 with destination inner +0x74; candidate offset +0x36 within that destination. Dump helper and references to helper and setter. No RAM patch or ISP change. Requires existing pinned loader and Zig 0.13.0.
