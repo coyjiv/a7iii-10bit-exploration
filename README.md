@@ -4,7 +4,7 @@ Experimental RAM patches and reverse-engineering tools for the Sony A7 III (`ILC
 
 This project makes the camera record an internal H.264/AVC stream that is decoded as **10-bit 4:2:2 (`yuv422p10le`)**, instead of the stock internal 8-bit 4:2:0 stream.
 
-Parts of this project are based on code from [ArcaneLantern/a7iii-open-gate-test](https://github.com/ArcaneLantern/a7iii-open-gate-test?utm_source=chatgpt.com). Many thanks to the original project and its contributors for providing the foundation for this research.
+Parts of this project are based on code from [ArcaneLantern/a7iii-open-gate-test](https://github.com/ArcaneLantern/a7iii-open-gate-test). Many thanks to the original project and its contributors for providing the foundation for this research.
 
 > [!WARNING]
 > This is experimental software that modifies camera RAM.
@@ -15,17 +15,11 @@ Parts of this project are based on code from [ArcaneLantern/a7iii-open-gate-test
 
 # Quick Start
 
-The patches must be **built before they are applied**.
+The patch must be **built before it is applied**.
 
-The configuration used to obtain the current 10-bit 4:2:2 result consists of:
+The confirmed modification required to enable internal 10-bit 4:2:2 AVC recording is `10bit_profile13`.
 
-```text
-profile13
-+ YC experimental v30
-+ flag1
-```
-
-## 1. Build and apply profile13
+## 1. Build profile13
 
 Open:
 
@@ -39,7 +33,9 @@ Build it:
 build.cmd
 ```
 
-Connect the camera through USB and apply it:
+## 2. Apply the patch
+
+Connect the camera through USB and run:
 
 ```bat
 apply.cmd
@@ -47,71 +43,11 @@ apply.cmd
 
 Wait until the operation completes successfully.
 
-Do not power-cycle the camera.
+Do not power-cycle the camera after applying the patch.
 
-## 2. Build and apply the YC patch
+## 3. Record video
 
-Open:
-
-```text
-10bit_yc_experimental_v30
-```
-
-Build the required versions:
-
-```bat
-build.cmd restore
-build.cmd preflight
-build.cmd apply
-```
-
-Run the preflight check:
-
-```bat
-preflight.cmd
-```
-
-Continue only if it reports:
-
-```text
-YC PREFLIGHT PASS; no writes
-```
-
-Then apply the patch:
-
-```bat
-apply.cmd
-```
-
-## 3. Build and apply flag1
-
-Open:
-
-```text
-10bit_input_experimental_v2_profile13
-```
-
-Build the patch using the build script included in that directory.
-
-Then apply `flag1`:
-
-```bat
-flag1.cmd
-```
-
-At this point the active configuration is:
-
-```text
-profile13
-+ YC v30
-+ flag1
-```
-
-## 4. Record video
-
-Disconnect USB.
-
-Return the camera to normal shooting mode and record video normally.
+Disconnect USB, return the camera to normal shooting mode and record video normally.
 
 The resulting internal recording should be reported approximately as:
 
@@ -123,7 +59,7 @@ yuv422p10le
 ~50 Mbit/s
 ```
 
-You can check the file using FFprobe:
+You can verify the recording using FFprobe:
 
 ```bat
 ffprobe -hide_banner VIDEO.MP4
@@ -135,27 +71,7 @@ Look for:
 yuv422p10le
 ```
 
-Do not use file size as an indication that the patch is working. The camera still targets approximately the same AVC bitrate.
-
-## 5. Restore the experimental input patches
-
-After recording, reconnect USB.
-
-Restore `flag1` using the `restore.cmd` supplied with:
-
-```text
-10bit_input_experimental_v2_profile13
-```
-
-Then restore YC:
-
-```text
-10bit_yc_experimental_v30\restore.cmd
-```
-
-The patches are RAM-resident. A complete power cycle/battery removal clears the tested RAM modifications.
-
----
+The YC v30 and `flag1` patches are **not required** to obtain the confirmed 10-bit 4:2:2 encoded output. They are experimental input-path modifications described later in this README.
 
 # What This Project Achieved
 
